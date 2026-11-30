@@ -5,7 +5,7 @@ itself can run (it needs Python), and tests can cover every family.
 
 Families: dnf, apt, zypper, pacman (mutable: the package manager, as root); image-fedora (Fedora Atomic, Bazzite
 and the other uBlue images) and image-suse (openSUSE Aeon, MicroOS): image-based, whose base image Torquio never
-changes (the maintainer, 2026-11-06: no layering, ever), so only Distrobox's own user-level install into ~/.local,
+changes and never layers packages onto, so only Distrobox's own user-level install into ~/.local,
 and an explanation when the image lacks Podman or Python; builtin (SteamOS, Vanilla OS: they come with them);
 nix (NixOS: configuration lines, no command); unknown."""
 import shlex
@@ -123,5 +123,5 @@ def install_plan(fam, keys):
         plan["shown"] = f"sudo pacman -S {names}"
         plan["command"] = f"pacman -S --noconfirm {names}"
     # No user-level alternative here: on a distribution that packages Distrobox, its package manager is the one
-    # way (the maintainer, 2026-11-06: the curl install only confuses people there; it's for image-based systems)
+    # way (the curl install would only confuse people there; it's for image-based systems)
     return plan

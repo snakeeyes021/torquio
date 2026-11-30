@@ -102,7 +102,7 @@
   <circle cx="16" cy="63" r="8" fill="url(#knob)"/>
   <circle cx="112" cy="63" r="8" fill="url(#knob)"/>
 
-  <!-- bowl: halfway between the squat G3 and the narrow G4 -->
+  <!-- bowl -->
   <path d="M21 21 C21 42 40 57 57 57 H71 C88 57 107 42 107 21 Z" fill="url(#bowl)"/>
   <!-- rim top, inner back wall, wine -->
   <ellipse cx="64" cy="21" rx="43" ry="12" fill="#cdab8f"/>

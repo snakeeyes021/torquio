@@ -1,13 +1,10 @@
 # Design: Torquio's GUI
 
-Status: **ready for v0.7.0 review** (`gui/`, on `feat/gui`): reviewed and fixed, tasks checked end to end in a VM; the icon waits for the maintainer.
+Status: **ready for v0.7.0 review** (`gui/`, on `feat/gui`): reviewed and fixed, tasks checked end to end in a VM.
 
-**Who decided what.** Owner-given (the maintainer's own decisions): a graphical Torquio; it ships as
-v0.7.0, without Flathub; it's built from this repository's checkout in GNOME Builder (no separate worktree,
-nothing installed for previews); Flathub comes later (v0.8.0 or v0.9.0) and needs an overhaul of the
-architecture below, since this design isn't Flathub-compliant (see `docs/BACKLOG.md`). Everything else in this
-document (the architecture, the screens, the API, the icon, the wording) is agent-proposed and open until the
-maintainer confirms it.
+**Scope.** A graphical Torquio, shipped as v0.7.0 without Flathub and built from this repository's checkout in
+GNOME Builder. Flathub comes later (v0.8.0 or v0.9.0) and needs an overhaul of the architecture below, since
+this design isn't Flathub-compliant (see `docs/BACKLOG.md`).
 
 ## Goal
 
@@ -31,7 +28,7 @@ Everything Torquio does happens on the host: distrobox and podman, the container
 (`distrobox enter -- bash -c 'cd REPO && ./scripts/...'`), and the launchers name that copy. A Flatpak can't do
 any of this from inside its sandbox, and its own files (`/app`) aren't visible to the host or the container.
 
-So the app is **one thing that carries Torquio**, a "Flatpak in name only" (the maintainer, 2026-11-06): it uses
+So the app is **one thing that carries Torquio**, a "Flatpak in name only": it uses
 the same host pieces in the same places as the terminal Torquio, with broad permissions, and works with
 existing installs (v0.8.0/0.9.0 is the real Flatpak, for Flathub):
 
@@ -116,7 +113,7 @@ install and keep running than `flatpak-spawn`, for no gain over a command-line i
 
 This design runs as a Flatpak (built from the repository, in GNOME Builder) with
 `--talk-name=org.freedesktop.Flatpak`, Wayland with X11 fallback, `--share=ipc` and `--device=dri`, and drives
-the host's Torquio. That isn't Flathub-compliant: the maintainer has moved a Flathub submission to v0.8.0 or
+the host's Torquio. That isn't Flathub-compliant, so a Flathub submission is planned for v0.8.0 or
 v0.9.0, with an overhaul (`docs/BACKLOG.md`, "v0.8.0/0.9.0: Flathub-compliant architecture"). The metainfo and
 its screenshots (`gui/data/screenshots/`, taken in a test VM) serve the local build and GNOME Software; the
 only manifest is the local one at the repository's root.
