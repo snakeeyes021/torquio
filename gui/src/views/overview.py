@@ -82,8 +82,14 @@ class Overview(Page):
                               "warn" if engine["update_available"] else "ok")
         self.engine_update.set_visible(engine["update_available"])
         c = status["container"]
-        self.container.set_state(f'{c["name"]} · {c["status"]}' if c["exists"] else _("Not created"),
-                                 "ok" if c["exists"] else "error")
+        from torquio import container as host_container
+        # A stopped container isn't a problem (starting Dorico starts it), so no check mark and no warning
+        if not c["exists"]:
+            self.container.set_state(_("Not created"), "error")
+        elif host_container.running(c["status"]):
+            self.container.set_state(f'{c["name"]} · {c["status"]}', "ok")
+        else:
+            self.container.set_state(f'{c["name"]} · ' + _("Stopped (starts with Dorico)"), "off")
         label, state = NTSYNC.get(status["ntsync"], (status["ntsync"], "off"))
         self.ntsync.set_state(label, state)
         self.ntsync_enable.set_visible(status["ntsync"] == "dormant")

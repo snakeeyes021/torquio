@@ -49,5 +49,14 @@ class ContainerMatchesBash(unittest.TestCase):
                 self.assertEqual(container.status(listing), expected)
 
 
+class Running(unittest.TestCase):
+    def test_running_and_stopped(self):
+        self.assertTrue(container.running("Up 2 hours"))
+        self.assertTrue(container.running(" up About a minute "))
+        for stopped in ("Exited (143) 4 hours ago", "Exited (0) 2 days ago", "Created", "", "Paused"):
+            with self.subTest(stopped):
+                self.assertFalse(container.running(stopped))
+
+
 if __name__ == "__main__":
     unittest.main()

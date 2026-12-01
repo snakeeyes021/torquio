@@ -22,6 +22,12 @@ def exists(listing=None):
     return paths.container_name() in (distrobox_list() if listing is None else listing)
 
 
+def running(status_text):
+    """Whether a container status (the STATUS column of `distrobox list`, e.g. "Up 2 hours", "Exited (143) 4 hours
+    ago", "Created") means the container is running. A stopped one isn't a problem: launching Dorico starts it."""
+    return status_text.strip().lower().startswith("up")
+
+
 def status(listing=None):
     """The STATUS column of the matching rows of `distrobox list`, whitespace collapsed (what
     `grep NAME | awk -F'|' '{print $3}' | xargs` gives)."""
