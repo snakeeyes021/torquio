@@ -143,10 +143,10 @@ extract_icon() {
 echo "Extracting Torquio icons and registering launchers..."
 
 # Dorico
-# Variations: dorico.exe, dorico6.exe, Dorico 6.exe
+# Fallback: Dorico<N>.exe in any version folder. Not "*dorico*.exe": that also matches "Dorico Web Helper.exe"
 extract_icon \
     "$TORQUIO_PREFIX_DIR/drive_c/Program Files/Steinberg/Dorico6/Dorico6.exe" \
-    "*dorico*.exe" \
+    "dorico[0-9]*.exe" \
     "torquio-dorico" \
     "true" \
     "1" \

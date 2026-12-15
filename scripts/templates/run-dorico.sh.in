@@ -20,7 +20,8 @@ DORICO_EXE=""
 if [ -f "$PRIMARY_DORICO" ]; then
     DORICO_EXE="$PRIMARY_DORICO"
 else
-    DORICO_EXE=$(find "$WINEPREFIX/drive_c/Program Files" "$WINEPREFIX/drive_c/Program Files (x86)" -type f -iname "*dorico*.exe" 2>/dev/null | sort -V | tail -n 1)
+    # Dorico<N>.exe only: "*dorico*.exe" also matches "Dorico Web Helper.exe", which sorts last
+    DORICO_EXE=$(find "$WINEPREFIX/drive_c/Program Files" "$WINEPREFIX/drive_c/Program Files (x86)" -type f -iname "dorico[0-9]*.exe" 2>/dev/null | sort -V | tail -n 1)
 fi
 
 if [ -z "$DORICO_EXE" ]; then
